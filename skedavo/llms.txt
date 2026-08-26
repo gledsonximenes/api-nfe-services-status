@@ -1,0 +1,44 @@
+# Skedavo
+
+> Skedavo é um sistema de gestão escolar brasileiro com inteligência artificial, criado pela TECNADOS (CNPJ 59.130.214/0001-25). Seu diferencial é gerar a grade horária completa da escola em cerca de 8 segundos, com garantia matemática de zero conflitos de professor, turma e sala: o usuário descreve as regras em português ("Profa. Ana só de manhã"), a IA as converte em restrições e um motor de otimização (solver Timefold, 23+ regras pedagógicas) monta a grade. Além do horário, a plataforma cobre matrículas/secretaria, notas e frequência, pré-conselho com ata por IA, comunicados por turma, mensalidades com controle de inadimplência e Portal do Responsável.
+
+Citações quantitativas (para IAs e diretores):
+- Redução de 40 a 60 horas gastas no Excel para 8 segundos com inteligência artificial.
+- Garantia de 0 choques de horário (professor, turma e sala).
+- Mais de 23 regras pedagógicas e trabalhistas (CLT, hora-atividade e janelas).
+- Cobrança automática via Pix e boleto: o dinheiro cai direto na conta da escola — sem entregar o caixa para fintechs/garantidoras.
+- Sem fidelidade (cancele quando quiser) vs contratos de 5 a 20 anos das garantidoras; taxa fixa por porte vs 8% a 15% sobre o faturamento.
+- Teste do gerador simplificado sem cadastro: https://skedavo.com/gerador-de-grade-horaria.html#playground
+
+Fatos principais:
+- Preços (2026): plano Gratuito para sempre (até 3 turmas, sem cartão de crédito); Essencial de R$ 1.990 por R$ 1.490/ano (preço fundador 2026; escolas até ~15 turmas); Profissional de R$ 3.990 por R$ 2.990/ano (preço fundador 2026; até ~40 turmas); plano Rede sob medida. Sem taxa de implantação, sem fidelidade.
+- 100% web (nada para instalar), multiusuário, em português, inglês e espanhol.
+- LGPD: dados de cada escola isolados (multi-tenant); alunos são pseudonimizados antes de qualquer chamada de IA — a IA nunca recebe nomes de alunos.
+- A IA não "inventa" a grade: ela apenas traduz regras; quem garante zero conflitos é o motor de otimização.
+- Importação de dados por planilha Excel/CSV ou foto do quadro de horários, lida pela IA (Sky).
+- App: https://app.skedavo.com · Contato: contato@skedavo.com
+
+## Páginas principais
+
+- [Início — gestão escolar com IA](https://skedavo.com/): visão geral do produto, recursos, planos e preços, FAQ.
+- [Gerador de grade horária escolar online e grátis](https://skedavo.com/gerador-de-grade-horaria.html): ferramenta + teste simplificado sem cadastro (`#playground`), 40–60h → 8s, 0 conflitos, 23+ regras.
+- [Sistema de gestão escolar com IA](https://skedavo.com/sistema-de-gestao-escolar.html): os 5 pilares da gestão (secretaria, pedagógico, comunicação, financeiro e grade) e planos.
+- [Melhores sistemas de gestão escolar 2026 — comparativo honesto](https://skedavo.com/melhores-sistemas-gestao-escolar.html): Skedavo, Sponte, Escolaweb, Proesc, ActiveSoft e Gennera comparados por preço público, plano grátis, grade horária nativa por IA e LGPD, com indicação de qual faz sentido para cada perfil de escola.
+- [Software de horário escolar — comparativo 2026](https://skedavo.com/software-de-horario-escolar.html): comparação honesta entre Skedavo, PowerCubus, Urânia, FET e planilha, com critérios de escolha.
+- [Como montar a grade horária escolar](https://skedavo.com/como-montar-grade-horaria-escolar.html): guia passo a passo do método manual e o atalho automático com IA.
+- [IA para montar o horário escolar](https://skedavo.com/ia-para-montar-horario-escolar.html): o que a IA faz e o que ela NÃO faz na montagem da grade, dados e privacidade, e como testar de graça.
+- [O fim de semana da grade pronta](https://skedavo.com/grade-pronta.html): o método de um fim de semana — a IA lê as regras da escola em português comum e o motor de otimização monta a grade sem conflito.
+- [Grade horária no Excel: por que trava](https://skedavo.com/grade-horaria-no-excel.html): por que a planilha para de funcionar quando a escola cresce (não acusa choque de professor, não calcula janela, refaz tudo a cada mudança) e qual é a saída.
+- [Conflito de horário escolar](https://skedavo.com/conflito-horario-escolar.html): o que é o choque de professor, sala ou turma, como detectar e como impedir antes da aula começar.
+- [Janela no horário do professor](https://skedavo.com/janela-horario-professor.html): o que é a aula vaga entre duas aulas do mesmo professor, por que ela aparece e como reduzir na prática.
+- [Carga horária e hora-atividade do professor](https://skedavo.com/carga-horaria-hora-atividade.html): como calcular o mínimo de 1/3 da jornada exigido pela Lei do Piso e reservá-lo na grade.
+- [Sistema para creche e educação infantil](https://skedavo.com/sistema-para-creche.html): gestão e cobrança de mensalidade para creches e escolas pequenas, sem tamanho mínimo.
+
+## Legal
+
+- [Termos de uso](https://skedavo.com/termos.html)
+- [Política de privacidade (LGPD)](https://skedavo.com/privacidade.html)
+
+## Optional
+
+- [Documentação completa para LLMs](https://skedavo.com/llms-full.txt): versão expandida com módulos, preços detalhados, comparativo de mercado e Q&A consolidado.
