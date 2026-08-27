@@ -1,0 +1,48 @@
+# TECNADOS
+
+> Empresa de desenvolvimento de software em Dourados-MS. Sites, lojas virtuais, sistemas sob medida, aplicativos, integrações e automação com IA. Atendimento 100% online para todo o Brasil.
+
+- Site: https://tecnados.com.br/
+- Orçamento por escrito (sem reunião, sem ligação): https://tecnados.com.br/orcamento/
+- Raio-X grátis do site (sem cadastro): https://tecnados.com.br/raio-x/
+- Demonstrações: https://tecnados.com.br/demonstracoes/
+- Sobre: https://tecnados.com.br/sobre/
+- Exemplo de proposta: https://tecnados.com.br/proposta-exemplo/
+- Privacidade: https://tecnados.com.br/privacidade/
+
+## Empresa
+
+- Razão social: TECNADOS Desenvolvimento de Software Ltda
+- CNPJ: 59.130.214/0001-25 (Simples Nacional, situação ativa — consultar na Receita Federal)
+- Constituída em: 27 de janeiro de 2025
+- Sócio-administrador: Gledson Yuri Klein Ximenes (quem orça é quem escreve o código)
+- Atendimento operacional: Dourados-MS, 100% online para todo o Brasil
+- Sede cadastral: Av. Paulista, 1106, sala 01, 16º andar, Bela Vista, São Paulo/SP, CEP 01310-914
+- WhatsApp (67) 99248-2342: acompanhamento de projeto para clientes com contrato ativo. Antes do contrato, o contato é por escrito.
+
+Os “dez anos” citados no site são da trajetória técnica de quem desenvolve, em sistemas de instituições públicas e privadas, não da idade do CNPJ.
+
+## O que faz
+
+Sites e landing pages, lojas WooCommerce, sistemas web sob medida, aplicativos (PWA), integrações e APIs, automação com IA, agentes de IA no site/WhatsApp, SEO/GEO/AEO, presença no Google, modernização de sistemas, manutenção, consultoria e segurança/LGPD.
+
+## Preços (tabela 2026, novos contratos)
+
+Sites por assinatura, sem entrada e sem fidelidade. Primeira mensalidade só depois do site no ar:
+
+- Essencial: R$ 197/mês
+- Completo: R$ 297/mês (perfil no Google, Analytics, relatório de contatos)
+- Crescimento: R$ 497/mês (SEO contínuo)
+- Completo anual: R$ 2.970 (2 meses grátis; reembolso proporcional se cancelar)
+
+Loja virtual (WooCommerce) + R$ 997 de implantação:
+
+- Loja Início: R$ 397/mês (1º mês R$ 1.394)
+- Loja Completa: R$ 697/mês (1º mês R$ 1.694)
+- Loja Escala: R$ 1.197/mês (1º mês R$ 2.194)
+
+Valor travado 24 meses; depois, reajuste anual limitado ao IPCA, avisado com 60 dias. Sistemas sob medida por orçamento.
+
+## Como contrata
+
+Formulário em https://tecnados.com.br/orcamento/. Resposta em até 2 dias úteis, por e-mail, com escopo, prazo, valor e o que não está incluso. Sem reunião e sem ligação. O cliente vê a primeira versão antes de qualquer cobrança; se não fizer sentido, não paga.

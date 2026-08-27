@@ -1,0 +1,32 @@
+TECNADOS — overlay de conversão e confiança
+==========================================
+
+Estas páginas são o HTML já renderizado do site (PHP 8.3 / Hostinger),
+com ajustes de copy, confiança e conversão. Não alteram o backend.
+
+Arquivos
+--------
+  index.html              → substituir a home
+  orcamento/index.html    → substituir /orcamento/
+  sobre/index.html        → substituir /sobre/
+  llms.txt                → publicar em https://tecnados.com.br/llms.txt
+
+O que NÃO mexer
+---------------
+  /orcamento/enviar.php   (o formulário continua postando neste endpoint)
+  /chat.js
+  analytics (G-MXM179ZBR9), favicon, OG image, demos JS
+
+Se a home no servidor for um PHP que inclui header/footer, aplique as
+mudanças equivalentes nos trechos correspondentes (hero, creds, planos,
+loja 1º mês, FAQ do CNPJ, rodapé legal, CTA mobile), em vez de colar o
+HTML estático inteiro.
+
+Checagem rápida depois do deploy
+--------------------------------
+  1. Home: caixa “vê antes de pagar”, CNPJ com link da Receita, 1º mês da loja.
+  2. Mobile: barra fixa “Receber orçamento em 2 dias úteis”.
+  3. /orcamento/?plano=loja-inicio mostra o 1º mês R$ 1.394.
+  4. /orcamento/?plano=completo&ciclo=anual mostra Completo anual.
+  5. Envio do formulário ainda chega no e-mail (enviar.php).
+  6. /sobre/ deixa explícito: empresa de 2025, dez anos = trajetória técnica.
