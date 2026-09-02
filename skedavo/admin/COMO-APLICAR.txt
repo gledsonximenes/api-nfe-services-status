@@ -1,0 +1,26 @@
+Skedavo Admin — Escolas (overlay para PRD)
+==========================================
+
+Destino de produção do site estático: https://skedavo.com/admin/
+Servidor atual: nginx em 178.105.217.77 (Hostinger).
+
+Arquivo
+-------
+  index.html  →  /admin/index.html   (URL: https://skedavo.com/admin/)
+
+Como publicar
+-------------
+1. No File Manager da Hostinger (ou scp/rsync), crie a pasta `admin` na raiz do site.
+2. Envie este `index.html` para essa pasta, sem apagar assets já no ar
+   (consent.js, sky-chat.js, imagens, demais HTML da landing).
+3. Confirme no ar: https://skedavo.com/admin/
+
+O app autenticado (https://app.skedavo.com) é outro deploy. Esta tela é o
+overlay do painel de Escolas para o host estático; para valer no app,
+porte a mesma UI para o frontend autenticado.
+
+Checagem rápida
+---------------
+  - Busca, filtros, ordenação e paginação
+  - KPIs de ascensão, gráficos e funil
+  - Botão Funil abre o detalhe da escola
