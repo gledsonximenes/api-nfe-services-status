@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skedavo Admin — Escolas</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b18;
+      --bg2: #0b1020;
+      --panel: rgba(255,255,255,.045);
+      --panel2: rgba(255,255,255,.07);
+      --line: rgba(255,255,255,.10);
+      --text: #eaf0fb;
+      --muted: #9babce;
+      --accent: #2dd4bf;
+      --accent2: #38bdf8;
+      --accent3: #818cf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --purple: #7c6cff;
+      --radius: 14px;
+      --grad: linear-gradient(120deg, #2dd4bf, #38bdf8 45%, #818cf8);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background:
+        radial-gradient(900px 420px at 10% -10%, rgba(56,189,248,.14), transparent 55%),
+        radial-gradient(700px 380px at 90% 0%, rgba(129,140,248,.12), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, select, input { font: inherit; color: inherit; }
+    .top {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 22px; border-bottom: 1px solid var(--line);
+      background: rgba(7,11,24,.78); backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: Sora, sans-serif; font-weight: 700; }
+    .logo {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--grad); display: grid; place-items: center; color: #04121a; font-size: 13px;
+    }
+    .nav { display: flex; gap: 6px; background: var(--panel); padding: 4px; border-radius: 999px; border: 1px solid var(--line); }
+    .nav button {
+      border: 0; background: transparent; color: var(--muted); padding: 8px 16px; border-radius: 999px; cursor: pointer;
+    }
+    .nav button.active { background: rgba(255,255,255,.1); color: #fff; }
+    .who { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+    .who .pill { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 7px 12px; }
+    .who button.ghost {
+      border: 1px solid var(--line); background: transparent; border-radius: 10px; padding: 7px 12px; cursor: pointer; color: var(--muted);
+    }
+    main { max-width: 1360px; margin: 0 auto; padding: 22px 18px 48px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .kicker { color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { font-family: Sora, sans-serif; font-size: 28px; letter-spacing: -.03em; }
+    h1 span { color: var(--accent2); font-size: 18px; margin-left: 8px; }
+    .sub { color: var(--muted); margin-top: 6px; max-width: 720px; line-height: 1.5; }
+    .btn {
+      border: 0; cursor: pointer; border-radius: 11px; padding: 10px 14px; font-weight: 600;
+    }
+    .btn-primary { background: var(--grad); color: #04121a; }
+    .btn-purple { background: linear-gradient(180deg, #8b80ff, #6d5efc); color: #fff; }
+    .btn-ghost { background: var(--panel); border: 1px solid var(--line); color: var(--text); }
+    .btn-danger { background: transparent; border: 1px solid rgba(248,113,113,.35); color: var(--danger); padding: 8px 10px; }
+    .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 16px; }
+    .kpi {
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 12px;
+      min-height: 108px;
+    }
+    .kpi .label { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+    .kpi .val { font-family: Sora, sans-serif; font-size: 26px; letter-spacing: -.03em; }
+    .delta { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; margin-top: 8px; }
+    .delta.up { color: var(--ok); }
+    .delta.down { color: var(--danger); }
+    .delta.flat { color: var(--muted); }
+    .charts { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px;
+    }
+    .card h2 { font-size: 14px; font-weight: 650; margin-bottom: 4px; }
+    .card p.hint { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+    .funnel { display: flex; flex-direction: column; gap: 8px; }
+    .funnel-row { display: grid; grid-template-columns: 92px 1fr 42px; gap: 8px; align-items: center; font-size: 12px; }
+    .bar { height: 10px; background: rgba(255,255,255,.06); border-radius: 99px; overflow: hidden; }
+    .bar > i { display: block; height: 100%; border-radius: 99px; background: var(--grad); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .search, .sel {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 9px 12px; outline: none;
+    }
+    .search { min-width: 240px; flex: 1; }
+    .sel { color: var(--text); }
+    .table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 16px; background: rgba(7,11,24,.45); }
+    table { width: 100%; border-collapse: collapse; min-width: 1280px; }
+    th, td { text-align: left; padding: 12px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    th {
+      font-size: 12px; color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; white-space: nowrap;
+      background: rgba(255,255,255,.03); position: sticky; top: 0;
+    }
+    th:hover { color: #fff; }
+    th .ord { opacity: .45; margin-left: 4px; }
+    th.active { color: var(--accent2); }
+    tbody tr:hover { background: rgba(255,255,255,.035); }
+    tbody tr.selected { background: rgba(56,189,248,.08); }
+    .school { font-weight: 650; }
+    .muted { color: var(--muted); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 8px; font-size: 11px; font-weight: 650;
+      border: 1px solid var(--line); background: var(--panel2);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; }
+    .health { width: 54px; height: 6px; background: rgba(255,255,255,.08); border-radius: 99px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
+    .health > i { display: block; height: 100%; }
+    .usage { font-variant-numeric: tabular-nums; }
+    .meter { width: 72px; height: 6px; background: rgba(255,255,255,.08); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+    .meter > i { display: block; height: 100%; background: var(--grad); }
+    .row-actions { display: flex; gap: 6px; align-items: center; }
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 4px 0; color: var(--muted); }
+    .pager { display: flex; gap: 6px; }
+    .pager button { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+    .pager button[disabled] { opacity: .4; cursor: default; }
+    .drawer {
+      position: fixed; top: 0; right: 0; width: min(460px, 100%); height: 100%;
+      background: #0c1224; border-left: 1px solid var(--line); z-index: 40;
+      transform: translateX(100%); transition: transform .22s ease; overflow: auto; padding: 20px;
+    }
+    .drawer.open { transform: none; }
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 30; display: none; }
+    .overlay.open { display: block; }
+    .signals { display: grid; gap: 8px; margin: 14px 0; }
+    .signal { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--panel); }
+    .signal b { display: block; margin-bottom: 4px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--muted); margin-top: 10px; }
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .sw { width: 10px; height: 10px; border-radius: 3px; }
+    .empty { text-align: center; padding: 36px; color: var(--muted); }
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; background: #121a33; border: 1px solid var(--line);
+      padding: 10px 14px; border-radius: 10px; display: none; z-index: 50;
+    }
+    .toast.show { display: block; }
+    @media (max-width: 1100px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .charts { grid-template-columns: 1fr; }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="logo">S</div> Skedavo Admin</div>
+    <nav class="nav">
+      <button data-page="dashboard">Dashboard</button>
+      <button data-page="erros">Erros</button>
+      <button class="active" data-page="escolas">Escolas</button>
+      <button data-page="config">Configurações</button>
+    </nav>
+    <div class="who">
+      <span class="pill">admin@skedavo.com</span>
+      <button class="ghost" type="button" title="Tema">☀</button>
+      <button class="ghost" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="page-escolas" class="page active">
+      <div class="head">
+        <div>
+          <div class="kicker">Operação comercial</div>
+          <h1>Escolas <span id="schoolCount">0</span></h1>
+          <p class="sub">Visão profissional da base para o funil inteligente: cadastro, ativação, uso de IA, plano e risco de churn — com busca, filtros, ordenação e ascensão no período.</p>
+        </div>
+        <button class="btn btn-primary" id="btnNova" type="button">+ Nova escola (venda manual)</button>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="charts">
+        <article class="card">
+          <h2>Ascensão de cadastros</h2>
+          <p class="hint">Escolas novas por semana e variação frente à semana anterior.</p>
+          <svg id="chartGrowth" viewBox="0 0 520 180" width="100%" height="180" role="img" aria-label="Gráfico de cadastros"></svg>
+        </article>
+        <article class="card">
+          <h2>Mix de planos</h2>
+          <p class="hint">Distribuição atual da base pagante e gratuita.</p>
+          <div id="chartPlans" role="img" aria-label="Mix de planos"></div>
+        </article>
+        <article class="card">
+          <h2>Funil da escola</h2>
+          <p class="hint">Etapas até expansão — base para o motor inteligente.</p>
+          <div class="funnel" id="funnel"></div>
+        </article>
+      </div>
+      <div class="toolbar">
+        <input class="search" id="q" placeholder="Buscar escola, e-mail, cidade ou contato…" />
+        <select class="sel" id="fPlan"></select>
+        <select class="sel" id="fStage"></select>
+        <select class="sel" id="fHealth">
+          <option value="">Saúde: todas</option>
+          <option value="alta">Alta (≥70)</option>
+          <option value="media">Média (40–69)</option>
+          <option value="baixa">Baixa (&lt;40)</option>
+        </select>
+        <select class="sel" id="fPeriod">
+          <option value="">Cadastro: todo período</option>
+          <option value="7">Últimos 7 dias</option>
+          <option value="30">Últimos 30 dias</option>
+          <option value="90">Últimos 90 dias</option>
+        </select>
+        <select class="sel" id="fAi">
+          <option value="">IA: qualquer uso</option>
+          <option value="zero">Sem uso no mês</option>
+          <option value="ativa">Usou IA</option>
+          <option value="teto">≥80% da cota</option>
+        </select>
+        <button class="btn btn-ghost" id="btnReset" type="button">Limpar filtros</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="name">Escola <span class="ord">↕</span></th>
+              <th data-sort="createdAt">Cadastrada em <span class="ord">↕</span></th>
+              <th data-sort="contact">Contato <span class="ord">↕</span></th>
+              <th data-sort="users">Usuários <span class="ord">↕</span></th>
+              <th data-sort="students">Alunos <span class="ord">↕</span></th>
+              <th data-sort="aiUsed">IA (uso/mês) <span class="ord">↕</span></th>
+              <th data-sort="health">Saúde <span class="ord">↕</span></th>
+              <th data-sort="stage">Estágio <span class="ord">↕</span></th>
+              <th data-sort="lastSeenAt">Última atividade <span class="ord">↕</span></th>
+              <th data-sort="plan">Plano <span class="ord">↕</span></th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="foot">
+        <div id="pageInfo"></div>
+        <div class="pager">
+          <button type="button" id="prev">Anterior</button>
+          <button type="button" id="next">Próxima</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-dashboard" class="page">
+      <div class="head">
+        <div>
+          <div class="kicker">Visão executiva</div>
+          <h1>Dashboard</h1>
+          <p class="sub">Resumo do funil comercial e da saúde da base. Os mesmos sinais alimentam a lista de Escolas.</p>
+        </div>
+      </div>
+      <div class="kpis" id="dashKpis"></div>
+      <div class="card">
+        <h2>Sinais para o funil inteligente</h2>
+        <p class="hint">Priorize escolas com saúde baixa + trial, ou free com ativação e sem conversão.</p>
+        <div id="dashList" class="signals"></div>
+      </div>
+    </section>
+
+    <section id="page-erros" class="page">
+      <div class="head"><div><div class="kicker">Observabilidade</div><h1>Erros</h1><p class="sub">Placeholder operacional — esta tela permanece para navegação do admin.</p></div></div>
+      <div class="card empty">Nenhum erro crítico nas últimas 24h.</div>
+    </section>
+
+    <section id="page-config" class="page">
+      <div class="head"><div><div class="kicker">Plataforma</div><h1>Configurações</h1><p class="sub">Cotação de IA e estágios do funil usados nesta visão.</p></div></div>
+      <div class="card">
+        <p class="hint">Estágios: Cadastrada → Ativada → Engajada → Trial/Paga → Expansão. Saúde combina logins, features, IA e recência.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Detalhe da escola"></aside>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const TODAY = new Date("2026-09-02T12:00:00-03:00");
+    const PLANS = ["free", "trial", "essential", "escola", "escola+"];
+    const STAGES = [
+      { id: "cadastrada", label: "Cadastrada", color: "#64748b" },
+      { id: "ativada", label: "Ativada", color: "#38bdf8" },
+      { id: "engajada", label: "Engajada", color: "#818cf8" },
+      { id: "trial", label: "Trial", color: "#fbbf24" },
+      { id: "paga", label: "Convertida", color: "#34d399" },
+      { id: "risco", label: "Risco de churn", color: "#f87171" },
+      { id: "expansao", label: "Expansão", color: "#2dd4bf" }
+    ];
+
+    const SCHOOLS = [
+      { id: "s1", name: "Escola de Gledson Ximenes", createdAt: "2026-06-15T19:21:00", contact: "painelmonster@gmail.com", users: 1, students: 12, teachers: 2, aiUsed: 0, aiQuota: 15, plan: "free", city: "Porto Alegre", uf: "RS", lastSeenAt: "2026-08-28T10:11:00", logins30d: 4, features: ["grade"], source: "indicação", mrr: 0 },
+      { id: "s2", name: "Ufrgs", createdAt: "2026-06-14T23:13:00", contact: "painelmonster@gmail.com", users: 1, students: 86, teachers: 9, aiUsed: 1, aiQuota: 30, plan: "trial", city: "Porto Alegre", uf: "RS", lastSeenAt: "2026-09-01T18:40:00", logins30d: 18, features: ["grade", "secretaria", "notas"], source: "orgânico", mrr: 0, trialEndsAt: "2026-09-14" },
+      { id: "s3", name: "Colegio Designio", createdAt: "2026-06-14T21:20:00", contact: "painelmonster@gmail.com", users: 2, students: 240, teachers: 18, aiUsed: 0, aiQuota: 200, plan: "essential", city: "São Paulo", uf: "SP", lastSeenAt: "2026-08-12T09:02:00", logins30d: 3, features: ["grade", "financeiro", "comunicados"], source: "venda manual", mrr: 1490 },
+      { id: "s4", name: "Escola Adventista de Viamão", createdAt: "2026-06-12T16:31:00", contact: "painelmonster@gmail.com", users: 1, students: 64, teachers: 7, aiUsed: 0, aiQuota: 15, plan: "free", city: "Viamão", uf: "RS", lastSeenAt: "2026-08-30T14:22:00", logins30d: 9, features: ["grade", "comunicados"], source: "rede adventista", mrr: 0 },
+      { id: "s5", name: "Gledson", createdAt: "2026-06-12T16:21:00", contact: "painelmonster@gmail.com", users: 2, students: 8, teachers: 1, aiUsed: 0, aiQuota: 15, plan: "free", city: "Porto Alegre", uf: "RS", lastSeenAt: "2026-09-02T08:05:00", logins30d: 22, features: ["grade", "secretaria", "notas", "financeiro"], source: "interno", mrr: 0 },
+      { id: "s6", name: "Escola Teste Skedavo", createdAt: "2026-06-12T15:51:00", contact: "painelmonster@gmail.com", users: 1, students: 5, teachers: 1, aiUsed: 0, aiQuota: 15, plan: "free", city: "Porto Alegre", uf: "RS", lastSeenAt: "2026-07-02T11:00:00", logins30d: 0, features: [], source: "qa", mrr: 0 },
+      { id: "s7", name: "Escola Demo", createdAt: "2026-06-04T20:21:00", contact: "painelmonster@gmail.com", users: 1, students: 20, teachers: 3, aiUsed: 2, aiQuota: 15, plan: "free", city: "Canoas", uf: "RS", lastSeenAt: "2026-08-20T16:44:00", logins30d: 6, features: ["grade"], source: "demo site", mrr: 0 },
+      { id: "s8", name: "Escola Adventista de Canoas", createdAt: "2026-06-04T19:51:00", contact: "secretaria.canoas@example.com", users: 1, students: 110, teachers: 12, aiUsed: 4, aiQuota: 15, plan: "trial", city: "Canoas", uf: "RS", lastSeenAt: "2026-09-01T12:10:00", logins30d: 14, features: ["grade", "notas", "frequencia"], source: "rede adventista", mrr: 0, trialEndsAt: "2026-09-08" },
+      { id: "s9", name: "Escola Adventista de Gravataí", createdAt: "2026-06-04T19:21:00", contact: "gravatai@example.com", users: 1, students: 95, teachers: 10, aiUsed: 0, aiQuota: 15, plan: "free", city: "Gravataí", uf: "RS", lastSeenAt: "2026-06-20T09:00:00", logins30d: 0, features: ["grade"], source: "rede adventista", mrr: 0 },
+      { id: "s10", name: "Escola Adventista de Esteio", createdAt: "2026-06-04T18:51:00", contact: "esteio@example.com", users: 1, students: 72, teachers: 8, aiUsed: 8, aiQuota: 15, plan: "free", city: "Esteio", uf: "RS", lastSeenAt: "2026-08-29T19:33:00", logins30d: 11, features: ["grade", "secretaria"], source: "rede adventista", mrr: 0 },
+      { id: "s11", name: "Escola Adventista de Sapucaia", createdAt: "2026-06-04T18:21:00", contact: "sapucaia@example.com", users: 2, students: 130, teachers: 14, aiUsed: 12, aiQuota: 15, plan: "essential", city: "Sapucaia do Sul", uf: "RS", lastSeenAt: "2026-09-01T21:02:00", logins30d: 27, features: ["grade", "secretaria", "notas", "financeiro", "comunicados"], source: "rede adventista", mrr: 1490 },
+      { id: "s12", name: "Escola Adventista de São Leopoldo", createdAt: "2026-06-04T17:51:00", contact: "saoleo@example.com", users: 1, students: 88, teachers: 9, aiUsed: 0, aiQuota: 15, plan: "free", city: "São Leopoldo", uf: "RS", lastSeenAt: "2026-08-05T08:18:00", logins30d: 2, features: ["comunicados"], source: "rede adventista", mrr: 0 },
+      { id: "s13", name: "Escola Adventista de Novo Hamburgo", createdAt: "2026-06-04T17:21:00", contact: "nh@example.com", users: 1, students: 140, teachers: 15, aiUsed: 3, aiQuota: 30, plan: "trial", city: "Novo Hamburgo", uf: "RS", lastSeenAt: "2026-08-31T17:55:00", logins30d: 10, features: ["grade", "financeiro"], source: "rede adventista", mrr: 0, trialEndsAt: "2026-09-20" },
+      { id: "s14", name: "Escola Adventista de Porto Alegre", createdAt: "2026-06-04T16:51:00", contact: "poa@example.com", users: 3, students: 310, teachers: 22, aiUsed: 41, aiQuota: 200, plan: "escola+", city: "Porto Alegre", uf: "RS", lastSeenAt: "2026-09-02T07:40:00", logins30d: 41, features: ["grade", "secretaria", "notas", "financeiro", "comunicados", "portal"], source: "rede adventista", mrr: 2990 },
+      { id: "s15", name: "Colégio Horizonte", createdAt: "2026-05-18T11:05:00", contact: "horizonte@example.com", users: 2, students: 180, teachers: 16, aiUsed: 19, aiQuota: 30, plan: "escola", city: "Caxias do Sul", uf: "RS", lastSeenAt: "2026-08-22T13:27:00", logins30d: 8, features: ["grade", "notas", "portal"], source: "indicação", mrr: 1490 }
+    ];
+
+    function daysBetween(a, b) {
+      return Math.round((b - a) / 86400000);
+    }
+    function parseDate(s) { return new Date(s); }
+    function fmtDate(s) {
+      const d = parseDate(s);
+      return d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+    function fmtDay(s) {
+      return parseDate(s).toLocaleDateString("pt-BR");
+    }
+
+    function enrich(s) {
+      const last = parseDate(s.lastSeenAt);
+      const recency = daysBetween(last, TODAY);
+      const aiPct = s.aiQuota ? s.aiUsed / s.aiQuota : 0;
+      const featScore = Math.min(1, (s.features.length || 0) / 5);
+      const loginScore = Math.min(1, s.logins30d / 20);
+      const recencyScore = recency <= 3 ? 1 : recency <= 14 ? 0.7 : recency <= 30 ? 0.4 : 0.1;
+      const health = Math.round((featScore * 0.3 + loginScore * 0.3 + recencyScore * 0.25 + Math.min(1, aiPct) * 0.15) * 100);
+      let stage = "cadastrada";
+      if (s.plan === "escola+" || (s.plan === "escola" && health >= 70)) stage = "expansao";
+      else if (["essential", "escola", "escola+"].includes(s.plan) && recency > 25) stage = "risco";
+      else if (["essential", "escola", "escola+"].includes(s.plan)) stage = "paga";
+      else if (s.plan === "trial") stage = recency > 20 ? "risco" : "trial";
+      else if (s.features.length >= 3 && s.logins30d >= 8) stage = "engajada";
+      else if (s.features.length >= 1 && recency <= 21) stage = "ativada";
+      const conversionProb = Math.min(95, Math.round(
+        (s.plan === "trial" ? 45 : s.plan === "free" ? 12 : 8) +
+        featScore * 25 + loginScore * 20 + (s.students > 80 ? 10 : 0)
+      ));
+      const nextAction = stage === "risco" ? "Reativar: ligação + oferta de onboarding"
+        : stage === "trial" ? "Agendar demo de conversão antes do fim do trial"
+        : stage === "engajada" ? "Oferecer upgrade Escola com financeiro"
+        : stage === "ativada" ? "Ativar 2ª feature (notas ou comunicados)"
+        : stage === "paga" ? "Expandir usuários da coordenação"
+        : stage === "expansao" ? "Indicação de rede / upsell Rede"
+        : "Onboarding guiado da grade";
+      return { ...s, recency, aiPct, health, stage, conversionProb, nextAction };
+    }
+
+    let data = SCHOOLS.map(enrich);
+    let sortKey = "createdAt";
+    let sortDir = "desc";
+    let page = 1;
+    const PAGE_SIZE = 8;
+    let selectedId = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function filtered() {
+      const q = $("q").value.trim().toLowerCase();
+      const plan = $("fPlan").value;
+      const stage = $("fStage").value;
+      const health = $("fHealth").value;
+      const period = $("fPeriod").value;
+      const ai = $("fAi").value;
+      return data.filter((s) => {
+        if (q && ![s.name, s.contact, s.city, s.uf, s.source].join(" ").toLowerCase().includes(q)) return false;
+        if (plan && s.plan !== plan) return false;
+        if (stage && s.stage !== stage) return false;
+        if (health === "alta" && s.health < 70) return false;
+        if (health === "media" && (s.health < 40 || s.health >= 70)) return false;
+        if (health === "baixa" && s.health >= 40) return false;
+        if (period) {
+          const lim = new Date(TODAY); lim.setDate(lim.getDate() - Number(period));
+          if (parseDate(s.createdAt) < lim) return false;
+        }
+        if (ai === "zero" && s.aiUsed !== 0) return false;
+        if (ai === "ativa" && s.aiUsed <= 0) return false;
+        if (ai === "teto" && s.aiPct < 0.8) return false;
+        return true;
+      });
+    }
+
+    function sorted(list) {
+      const copy = [...list];
+      copy.sort((a, b) => {
+        let va = a[sortKey], vb = b[sortKey];
+        if (sortKey === "name" || sortKey === "contact" || sortKey === "plan" || sortKey === "stage") {
+          va = String(va || "").toLowerCase(); vb = String(vb || "").toLowerCase();
+          return sortDir === "asc" ? va.localeCompare(vb) : vb.localeCompare(va);
+        }
+        if (sortKey === "createdAt" || sortKey === "lastSeenAt") {
+          va = +parseDate(va); vb = +parseDate(vb);
+        }
+        return sortDir === "asc" ? va - vb : vb - va;
+      });
+      return copy;
+    }
+
+    function stageMeta(id) { return STAGES.find((x) => x.id === id) || STAGES[0]; }
+
+    function renderKpis(target, list) {
+      const new30 = list.filter((s) => daysBetween(parseDate(s.createdAt), TODAY) <= 30).length;
+      const newPrev = 4;
+      const growth = newPrev ? Math.round(((new30 - newPrev) / newPrev) * 100) : 100;
+      const paid = list.filter((s) => s.mrr > 0).length;
+      const conv = list.length ? Math.round((paid / list.length) * 100) : 0;
+      const mrr = list.reduce((a, s) => a + s.mrr, 0);
+      const risk = list.filter((s) => s.stage === "risco").length;
+      const aiActive = list.filter((s) => s.aiUsed > 0).length;
+      const avgHealth = list.length ? Math.round(list.reduce((a, s) => a + s.health, 0) / list.length) : 0;
+      const items = [
+        { label: "Escolas na visão", val: list.length, delta: `${growth >= 0 ? "+" : ""}${growth}% vs. 30d ant.`, up: growth >= 0 },
+        { label: "Novas (30 dias)", val: new30, delta: "cadastros recentes", up: true },
+        { label: "Conversão paga", val: conv + "%", delta: `${paid} escolas com MRR`, up: conv >= 20 },
+        { label: "MRR estimado", val: "R$ " + mrr.toLocaleString("pt-BR"), delta: "planos essenciais+", up: true },
+        { label: "IA ativa no mês", val: aiActive, delta: Math.round((aiActive / (list.length || 1)) * 100) + "% da base", up: aiActive > 0 },
+        { label: "Saúde média / risco", val: avgHealth, delta: risk + " em risco de churn", up: risk === 0 }
+      ];
+      target.innerHTML = items.map((k) => `
+        <article class="kpi">
+          <div class="label">${k.label}</div>
+          <div class="val">${k.val}</div>
+          <div class="delta ${k.up ? "up" : "down"}">${k.up ? "▲" : "▼"} ${k.delta}</div>
+        </article>`).join("");
+    }
+
+    function weekKey(d) {
+      const x = new Date(d);
+      x.setHours(0,0,0,0);
+      x.setDate(x.getDate() - x.getDay());
+      return x.toISOString().slice(0,10);
+    }
+
+    function renderGrowth(list) {
+      const weeks = {};
+      list.forEach((s) => {
+        const k = weekKey(parseDate(s.createdAt));
+        weeks[k] = (weeks[k] || 0) + 1;
+      });
+      const keys = Object.keys(weeks).sort();
+      while (keys.length < 6) keys.unshift("pad-" + keys.length);
+      const vals = keys.map((k) => weeks[k] || 0);
+      const max = Math.max(1, ...vals);
+      const w = 520, h = 180, pad = 28;
+      const pts = vals.map((v, i) => {
+        const x = pad + (i * (w - pad * 2)) / (vals.length - 1 || 1);
+        const y = h - pad - (v / max) * (h - pad * 2);
+        return { x, y, v, k: keys[i] };
+      });
+      const d = pts.map((p, i) => (i ? "L" : "M") + p.x + "," + p.y).join(" ");
+      const area = d + ` L ${pts[pts.length-1].x},${h-pad} L ${pts[0].x},${h-pad} Z`;
+      $("chartGrowth").innerHTML = `
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity=".45"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+        </linearGradient></defs>
+        <path d="${area}" fill="url(#g)"></path>
+        <path d="${d}" fill="none" stroke="#7dd3fc" stroke-width="2.4"></path>
+        ${pts.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#2dd4bf"></circle>
+          <text x="${p.x}" y="${h-8}" text-anchor="middle" fill="#9babce" font-size="10">${p.k.startsWith("pad") ? "" : p.k.slice(5)}</text>
+          <text x="${p.x}" y="${p.y-8}" text-anchor="middle" fill="#eaf0fb" font-size="11">${p.v}</text>`).join("")}
+      `;
+    }
+
+    function polar(cx, cy, r, a) {
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    }
+    function arcPath(cx, cy, r, a0, a1) {
+      const [x0,y0] = polar(cx,cy,r,a0);
+      const [x1,y1] = polar(cx,cy,r,a1);
+      const large = a1 - a0 > Math.PI ? 1 : 0;
+      return `M ${cx} ${cy} L ${x0} ${y0} A ${r} ${r} 0 ${large} 1 ${x1} ${y1} Z`;
+    }
+
+    function renderPlans(list) {
+      const counts = {};
+      list.forEach((s) => counts[s.plan] = (counts[s.plan] || 0) + 1);
+      const entries = Object.entries(counts);
+      const total = list.length || 1;
+      const colors = { free: "#64748b", trial: "#fbbf24", essential: "#818cf8", escola: "#38bdf8", "escola+": "#2dd4bf" };
+      let ang = -Math.PI / 2;
+      const slices = entries.map(([plan, n]) => {
+        const slice = (n / total) * Math.PI * 2;
+        const path = arcPath(78, 90, 62, ang, ang + slice);
+        ang += slice;
+        return `<path d="${path}" fill="${colors[plan] || "#818cf8"}" opacity=".92"></path>`;
+      }).join("");
+      const legend = entries.map(([plan, n]) =>
+        `<div style="display:flex;gap:6px;align-items:center;font-size:11px;margin:3px 0">
+          <i class="sw" style="background:${colors[plan]};display:inline-block;width:10px;height:10px;border-radius:3px"></i>
+          ${plan} · ${n} (${Math.round(n/total*100)}%)</div>`).join("");
+      $("chartPlans").innerHTML = `<div style="display:grid;grid-template-columns:140px 1fr;align-items:center">
+        <svg viewBox="0 0 156 180" width="140" height="160">${slices}<circle cx="78" cy="90" r="34" fill="#070b18"></circle></svg>
+        <div>${legend}</div></div>`;
+    }
+
+    function renderFunnel(list) {
+      const order = ["cadastrada","ativada","engajada","trial","paga","expansao","risco"];
+      const max = Math.max(1, ...order.map((id) => list.filter((s) => s.stage === id).length));
+      $("funnel").innerHTML = order.map((id) => {
+        const n = list.filter((s) => s.stage === id).length;
+        const meta = stageMeta(id);
+        return `<div class="funnel-row"><span>${meta.label}</span>
+          <div class="bar"><i style="width:${(n/max)*100}%;background:${meta.color}"></i></div><b>${n}</b></div>`;
+      }).join("");
+    }
+
+    function healthColor(h) {
+      return h >= 70 ? "#34d399" : h >= 40 ? "#fbbf24" : "#f87171";
+    }
+
+    function renderTable() {
+      const list = sorted(filtered());
+      const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (page > pages) page = pages;
+      const slice = list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+      $("schoolCount").textContent = data.length;
+      $("tbody").innerHTML = slice.length ? slice.map((s) => {
+        const st = stageMeta(s.stage);
+        return `<tr data-id="${s.id}" class="${s.id === selectedId ? "selected" : ""}">
+          <td>
+            <div class="school">${s.name}</div>
+            <div class="muted">${s.city}/${s.uf} · ${s.source}</div>
+          </td>
+          <td>${fmtDate(s.createdAt)}</td>
+          <td>${s.contact}</td>
+          <td>${s.users}</td>
+          <td>${s.students}<div class="muted">${s.teachers} prof.</div></td>
+          <td class="usage">${s.aiUsed}/${s.aiQuota}
+            <div class="meter"><i style="width:${Math.round(s.aiPct*100)}%"></i></div>
+          </td>
+          <td><span class="health"><i style="width:${s.health}%;background:${healthColor(s.health)}"></i></span>${s.health}</td>
+          <td><span class="badge"><i class="dot" style="background:${st.color}"></i>${st.label}</span></td>
+          <td>${fmtDay(s.lastSeenAt)}<div class="muted">${s.recency}d · ${s.logins30d} logins/30d</div></td>
+          <td>
+            <select class="sel plan-sel" data-id="${s.id}">
+              ${PLANS.map((p) => `<option ${p === s.plan ? "selected" : ""}>${p}</option>`).join("")}
+            </select>
+          </td>
+          <td>
+            <div class="row-actions">
+              <button class="btn btn-purple" data-act="save" data-id="${s.id}" type="button">Salvar</button>
+              <button class="btn btn-ghost" data-act="users" data-id="${s.id}" type="button">Usuários</button>
+              <button class="btn btn-ghost" data-act="open" data-id="${s.id}" type="button">Funil</button>
+              <button class="btn btn-danger" data-act="del" data-id="${s.id}" type="button" title="Excluir">🗑</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="11" class="empty">Nenhuma escola com esses filtros.</td></tr>`;
+      $("pageInfo").textContent = `Mostrando ${slice.length} de ${list.length} · página ${page}/${pages}`;
+      $("prev").disabled = page <= 1;
+      $("next").disabled = page >= pages;
+      document.querySelectorAll("th[data-sort]").forEach((th) => {
+        th.classList.toggle("active", th.dataset.sort === sortKey);
+      });
+    }
+
+    function renderAll() {
+      const list = filtered();
+      renderKpis($("kpis"), list);
+      renderGrowth(list);
+      renderPlans(list);
+      renderFunnel(list);
+      renderTable();
+      renderDash();
+    }
+
+    function renderDash() {
+      renderKpis($("dashKpis"), data);
+      const ranked = [...data].sort((a, b) => a.health - b.health || b.conversionProb - a.conversionProb);
+      $("dashList").innerHTML = ranked.slice(0, 6).map((s) => `
+        <div class="signal">
+          <b>${s.name}</b>
+          Saúde ${s.health} · conversão estimada ${s.conversionProb}% · ${stageMeta(s.stage).label}<br/>
+          <span class="muted">Próxima ação: ${s.nextAction}</span>
+        </div>`).join("");
+    }
+
+    function toast(msg) {
+      const t = $("toast"); t.textContent = msg; t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function openDrawer(id) {
+      const s = data.find((x) => x.id === id);
+      if (!s) return;
+      selectedId = id;
+      const st = stageMeta(s.stage);
+      $("drawer").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h2>${s.name}</h2>
+          <button class="btn btn-ghost" id="closeDrawer" type="button">Fechar</button>
+        </div>
+        <p class="hint">${s.city}/${s.uf} · contato ${s.contact}</p>
+        <p style="margin:10px 0 4px">Estágio <span class="badge"><i class="dot" style="background:${st.color}"></i>${st.label}</span>
+          · saúde ${s.health} · probabilidade de conversão/expansão <b>${s.conversionProb}%</b></p>
+        <div class="signals">
+          <div class="signal"><b>Próxima ação do funil</b>${s.nextAction}</div>
+          <div class="signal"><b>Adoção de produto</b>${s.features.length ? s.features.join(", ") : "nenhuma feature além do cadastro"}</div>
+          <div class="signal"><b>Uso</b>${s.logins30d} logins em 30 dias · última atividade há ${s.recency} dia(s) · IA ${s.aiUsed}/${s.aiQuota}</div>
+          <div class="signal"><b>Tamanho</b>${s.students} alunos · ${s.teachers} professores · ${s.users} usuários no painel</div>
+          <div class="signal"><b>Receita</b>Plano ${s.plan} · MRR R$ ${s.mrr.toLocaleString("pt-BR")}${s.trialEndsAt ? " · trial até " + fmtDay(s.trialEndsAt) : ""}</div>
+          <div class="signal"><b>Origem</b>${s.source} · cadastrada em ${fmtDate(s.createdAt)}</div>
+        </div>
+        <p class="hint">Esses sinais (recência, features, IA, plano e tamanho) são a base do funil inteligente: scoring, playbooks e priorização de CS/vendas.</p>
+      `;
+      $("drawer").classList.add("open");
+      $("overlay").classList.add("open");
+      $("closeDrawer").onclick = closeDrawer;
+      renderTable();
+    }
+    function closeDrawer() {
+      $("drawer").classList.remove("open");
+      $("overlay").classList.remove("open");
+    }
+
+    function initFilters() {
+      $("fPlan").innerHTML = `<option value="">Plano: todos</option>` + PLANS.map((p) => `<option value="${p}">${p}</option>`).join("");
+      $("fStage").innerHTML = `<option value="">Estágio: todos</option>` + STAGES.map((s) => `<option value="${s.id}">${s.label}</option>`).join("");
+    }
+
+    document.querySelectorAll(".nav button").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll(".nav button").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+        $("page-" + b.dataset.page).classList.add("active");
+      };
+    });
+    document.querySelectorAll("th[data-sort]").forEach((th) => {
+      th.onclick = () => {
+        const key = th.dataset.sort;
+        if (sortKey === key) sortDir = sortDir === "asc" ? "desc" : "asc";
+        else { sortKey = key; sortDir = key === "name" ? "asc" : "desc"; }
+        renderTable();
+      };
+    });
+    ["q","fPlan","fStage","fHealth","fPeriod","fAi"].forEach((id) => {
+      $(id).addEventListener("input", () => { page = 1; renderAll(); });
+      $(id).addEventListener("change", () => { page = 1; renderAll(); });
+    });
+    $("btnReset").onclick = () => {
+      ["q","fPlan","fStage","fHealth","fPeriod","fAi"].forEach((id) => $(id).value = "");
+      page = 1; renderAll();
+    };
+    $("prev").onclick = () => { if (page > 1) { page--; renderTable(); } };
+    $("next").onclick = () => { page++; renderTable(); };
+    $("overlay").onclick = closeDrawer;
+    $("tbody").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-act]");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const act = btn.dataset.act;
+      if (act === "open" || act === "users") openDrawer(id);
+      if (act === "save") {
+        const sel = document.querySelector(`.plan-sel[data-id="${id}"]`);
+        const s = data.find((x) => x.id === id);
+        s.plan = sel.value;
+        const paid = { free: 0, trial: 0, essential: 1490, escola: 1490, "escola+": 2990 };
+        s.mrr = paid[s.plan] || 0;
+        data = data.map((x) => x.id === id ? enrich(s) : x);
+        renderAll();
+        toast("Plano de " + s.name + " salvo.");
+      }
+      if (act === "del") {
+        if (!confirm("Excluir " + id + " desta visão?")) return;
+        data = data.filter((x) => x.id !== id);
+        renderAll();
+        toast("Escola removida da visão local.");
+      }
+    });
+    $("tbody").addEventListener("dblclick", (e) => {
+      const tr = e.target.closest("tr[data-id]");
+      if (tr) openDrawer(tr.dataset.id);
+    });
+    $("btnNova").onclick = () => {
+      const name = prompt("Nome da escola (venda manual)");
+      if (!name) return;
+      const n = {
+        id: "s" + Date.now(), name, createdAt: TODAY.toISOString(), contact: "admin@skedavo.com",
+        users: 1, students: 0, teachers: 0, aiUsed: 0, aiQuota: 15, plan: "trial",
+        city: "—", uf: "—", lastSeenAt: TODAY.toISOString(), logins30d: 1, features: [], source: "venda manual", mrr: 0
+      };
+      data = [enrich(n), ...data];
+      page = 1; renderAll(); toast("Escola criada no funil (trial).");
+    };
+
+    initFilters();
+    renderAll();
+  </script>
+</body>
+</html>
