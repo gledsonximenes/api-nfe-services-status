@@ -413,10 +413,22 @@
 
     function stageMeta(id) { return STAGES.find((x) => x.id === id) || STAGES[0]; }
 
+    function weeklyCounts(list) {
+      const weeks = {};
+      list.forEach((s) => {
+        const k = weekKey(parseDate(s.createdAt));
+        weeks[k] = (weeks[k] || 0) + 1;
+      });
+      const keys = Object.keys(weeks).sort();
+      return { weeks, keys };
+    }
+
     function renderKpis(target, list) {
-      const new30 = list.filter((s) => daysBetween(parseDate(s.createdAt), TODAY) <= 30).length;
-      const newPrev = 4;
-      const growth = newPrev ? Math.round(((new30 - newPrev) / newPrev) * 100) : 100;
+      const { weeks, keys } = weeklyCounts(list);
+      const last = keys.length ? weeks[keys[keys.length - 1]] : 0;
+      const prev = keys.length > 1 ? weeks[keys[keys.length - 2]] : 0;
+      const growth = prev ? Math.round(((last - prev) / prev) * 100) : (last ? 100 : 0);
+      const active7 = list.filter((s) => s.recency <= 7).length;
       const paid = list.filter((s) => s.mrr > 0).length;
       const conv = list.length ? Math.round((paid / list.length) * 100) : 0;
       const mrr = list.reduce((a, s) => a + s.mrr, 0);
@@ -424,8 +436,8 @@
       const aiActive = list.filter((s) => s.aiUsed > 0).length;
       const avgHealth = list.length ? Math.round(list.reduce((a, s) => a + s.health, 0) / list.length) : 0;
       const items = [
-        { label: "Escolas na visão", val: list.length, delta: `${growth >= 0 ? "+" : ""}${growth}% vs. 30d ant.`, up: growth >= 0 },
-        { label: "Novas (30 dias)", val: new30, delta: "cadastros recentes", up: true },
+        { label: "Escolas na visão", val: list.length, delta: `${growth >= 0 ? "+" : ""}${growth}% cadastros vs. semana anterior`, up: growth >= 0 },
+        { label: "Ativas (7 dias)", val: active7, delta: Math.round((active7 / (list.length || 1)) * 100) + "% da base com login recente", up: active7 > 0 },
         { label: "Conversão paga", val: conv + "%", delta: `${paid} escolas com MRR`, up: conv >= 20 },
         { label: "MRR estimado", val: "R$ " + mrr.toLocaleString("pt-BR"), delta: "planos essenciais+", up: true },
         { label: "IA ativa no mês", val: aiActive, delta: Math.round((aiActive / (list.length || 1)) * 100) + "% da base", up: aiActive > 0 },
@@ -447,12 +459,8 @@
     }
 
     function renderGrowth(list) {
-      const weeks = {};
-      list.forEach((s) => {
-        const k = weekKey(parseDate(s.createdAt));
-        weeks[k] = (weeks[k] || 0) + 1;
-      });
-      const keys = Object.keys(weeks).sort();
+      const { weeks, keys: rawKeys } = weeklyCounts(list);
+      const keys = [...rawKeys];
       while (keys.length < 6) keys.unshift("pad-" + keys.length);
       const vals = keys.map((k) => weeks[k] || 0);
       const max = Math.max(1, ...vals);
